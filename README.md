@@ -3,6 +3,7 @@
 Welcome to the official repository for the InAmigos Foundation website.
 
 **Live Website:** [https://in-amigos-rho.vercel.app](https://in-amigos-rho.vercel.app)
+**GitHub Repository:** [https://github.com/siribeesu/InAmigos](https://github.com/siribeesu/InAmigos)
 
 ## About Us
 
@@ -35,8 +36,8 @@ Our core focus areas include:
 To run this project locally, simply clone the repository and open `index.html` in your web browser. No build steps or package installations are required!
 
 ```bash
-git clone <repository-url>
-cd task-1-ngo
+git clone https://github.com/siribeesu/InAmigos.git
+cd InAmigos
 # Open index.html in your preferred browser
 ```
 
