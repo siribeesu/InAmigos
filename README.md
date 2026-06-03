@@ -47,6 +47,4 @@ cd InAmigos
 - **Internship:** Gain valuable professional experience across various departments while contributing to social causes.
 - **Donate & Partner:** Support our initiatives to create a larger impact.
 
-## License
 
-&copy; InAmigos Foundation. All Rights Reserved.
