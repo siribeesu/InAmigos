@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer With Us | InAmigos Foundation</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        [data-theme="dark"] .form-control {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-main);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; gap: 0; }
+        }
+        .benefit-card {
+            padding: 2rem;
+            text-align: center;
+        }
+        .benefit-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2 style="font-family: var(--font-heading); color: var(--primary);">InAmigos Foundation</h2>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky">
+        <div class="container nav-container glass">
+            <a href="../index.html" class="logo">
+                InAmigos<span>.</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="projects.html">Projects</a>
+                <a href="impact.html">Impact</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                <a href="join.html" class="btn btn-secondary" style="padding: 0.5rem 1.5rem;">Join Now</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header" style="background: linear-gradient(135deg, rgba(39, 174, 96, 0.9), rgba(15, 76, 129, 0.9)), url('https://inamigosfoundation.org.in/public/storage/gallery/1743051449.jpg') center/cover;">
+        <div class="container">
+            <h1 class="fade-in-up">Volunteer With Us</h1>
+            <p class="fade-in-up stagger-1">Your time and skills can change lives. Join our community of changemakers.</p>
+        </div>
+    </div>
+
+    <!-- Why Volunteer Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">Make An Impact</span>
+                <h2 class="section-title">Why Volunteer?</h2>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 1rem auto 0;">Volunteering is not just about helping others; it's about growing as an individual and building a community based on empathy.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div class="glass-card benefit-card" data-aos="fade-up" data-aos-delay="0">
+                    <i class="fa-solid fa-earth-asia"></i>
+                    <h3>Real Change</h3>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">See the direct impact of your efforts on the ground, whether it's educating a child or planting trees.</p>
+                </div>
+                <div class="glass-card benefit-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fa-solid fa-people-group"></i>
+                    <h3>Network</h3>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">Connect with like-minded individuals, social workers, and mentors from diverse backgrounds.</p>
+                </div>
+                <div class="glass-card benefit-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fa-solid fa-certificate"></i>
+                    <h3>Certification</h3>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">Receive an official Volunteer Certificate from an ISO & 80G certified NGO recognizing your contribution.</p>
+                </div>
+                <div class="glass-card benefit-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fa-solid fa-seedling"></i>
+                    <h3>Personal Growth</h3>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">Develop leadership, communication, and problem-solving skills in real-world scenarios.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="section" style="background: var(--surface);">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">Take The First Step</span>
+                <h2 class="section-title">Volunteer Registration</h2>
+            </div>
+
+            <div class="glass form-container" data-aos="fade-up" data-aos-delay="100">
+                <form action="thank-you.html" method="GET">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" class="form-control" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-control" required placeholder="john@example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" required placeholder="+91 XXXXX XXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="age">Age *</label>
+                            <input type="number" id="age" name="age" class="form-control" required placeholder="e.g., 22" min="16">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="city">City / State *</label>
+                            <input type="text" id="city" name="city" class="form-control" required placeholder="e.g., Bilaspur, CG">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="availability">Availability *</label>
+                            <select id="availability" name="availability" class="form-control" required>
+                                <option value="" disabled selected>Select Availability</option>
+                                <option value="weekends">Weekends Only</option>
+                                <option value="weekdays">Weekdays</option>
+                                <option value="flexible">Flexible / Anytime</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="skills">Key Skills (How can you contribute?)</label>
+                        <input type="text" id="skills" name="skills" class="form-control" placeholder="e.g., Teaching, Graphic Design, Event Management">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="message">Why do you want to volunteer? (Optional)</label>
+                        <textarea id="message" name="message" class="form-control" placeholder="Tell us a bit about your motivation..."></textarea>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; max-width: 300px;">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="../index.html" class="logo" style="margin-bottom: 1.5rem; display: inline-block;">
+                        InAmigos<span>.</span>
+                    </a>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Uniting minds for change. A registered Section 8 NGO empowering communities across India.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="about.html">About Us</a>
+                        <a href="projects.html">Our Projects</a>
+                        <a href="impact.html">Impact Dashboard</a>
+                        <a href="gallery.html">Gallery</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Get Involved</h3>
+                    <div class="footer-links">
+                        <a href="volunteer.html">Volunteer</a>
+                        <a href="internship.html">Internship</a>
+                        <a href="join.html">Donate</a>
+                        <a href="join.html">Partner With Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <div class="footer-links" style="color: var(--text-muted);">
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-location-dot" style="color: var(--primary); width: 20px;"></i> Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, CG 495555</p>
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-envelope" style="color: var(--primary); width: 20px;"></i> inamigosfoundation@gmail.com</p>
+                        <p><i class="fa-solid fa-phone" style="color: var(--primary); width: 20px;"></i> +91 626 730 9902</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> InAmigos Foundation. All Rights Reserved. | 80G & 12A Certified</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../assets/js/animations.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

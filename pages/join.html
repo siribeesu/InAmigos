@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Us | InAmigos Foundation</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .wizard-container {
+            max-width: 800px;
+            margin: -80px auto 4rem;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Progress Bar */
+        .wizard-progress {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        .wizard-progress::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 4px;
+            background: var(--border-color);
+            z-index: -1;
+        }
+        .progress-bar-fill {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            height: 4px;
+            background: var(--secondary);
+            z-index: -1;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            background: var(--surface);
+            border: 4px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+        .progress-step.active {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+        .progress-step.completed {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: #fff;
+        }
+
+        /* Form Steps */
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .form-step.active {
+            display: block;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        [data-theme="dark"] .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-main);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.15);
+        }
+        [data-theme="dark"] .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.3);
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; gap: 0; }
+        }
+
+        /* Radio Cards for Interest */
+        .interest-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .interest-card {
+            position: relative;
+            cursor: pointer;
+        }
+        .interest-card input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .interest-card-content {
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem 1rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .interest-card-content i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .interest-card input:checked ~ .interest-card-content {
+            border-color: var(--secondary);
+            background: rgba(243, 156, 18, 0.1);
+        }
+        .interest-card input:checked ~ .interest-card-content i {
+            color: var(--secondary);
+        }
+
+        /* Buttons */
+        .wizard-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        /* Review Data */
+        .review-data {
+            background: rgba(15, 76, 129, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        .review-data p {
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+        .review-data strong {
+            color: var(--primary);
+            display: inline-block;
+            width: 150px;
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2 style="font-family: var(--font-heading); color: var(--primary);">InAmigos Foundation</h2>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky">
+        <div class="container nav-container glass">
+            <a href="../index.html" class="logo">
+                InAmigos<span>.</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="projects.html">Projects</a>
+                <a href="impact.html">Impact</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                <a href="join.html" class="btn btn-secondary active" style="padding: 0.5rem 1.5rem;">Join Now</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header" style="background: linear-gradient(135deg, rgba(15, 76, 129, 0.9), rgba(243, 156, 18, 0.8)), url('https://inamigosfoundation.org.in/public/storage/slideshow/1738235638.jpg') center/cover; padding-bottom: 8rem;">
+        <div class="container">
+            <h1 class="fade-in-up">Become A Part Of The Change</h1>
+            <p class="fade-in-up stagger-1">Complete this quick registration to join our mission.</p>
+        </div>
+    </div>
+
+    <!-- Wizard Form -->
+    <section>
+        <div class="container">
+            <div class="glass wizard-container" data-aos="fade-up">
+                <!-- Progress Bar -->
+                <div class="wizard-progress">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                    <div class="progress-step active" data-step="1">1</div>
+                    <div class="progress-step" data-step="2">2</div>
+                    <div class="progress-step" data-step="3">3</div>
+                    <div class="progress-step" data-step="4">4</div>
+                    <div class="progress-step" data-step="5">5</div>
+                </div>
+
+                <form id="joinForm" action="thank-you.html" method="GET">
+                    
+                    <!-- Step 1: Personal Info -->
+                    <div class="form-step active" id="step1">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Personal Information</h3>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="dob">Date of Birth *</label>
+                                <input type="date" id="dob" name="dob" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Gender *</label>
+                            <div style="display: flex; gap: 2rem; margin-top: 0.5rem;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                    <input type="radio" name="gender" value="Male" required> Male
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                    <input type="radio" name="gender" value="Female"> Female
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                    <input type="radio" name="gender" value="Other"> Other
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Address -->
+                    <div class="form-step" id="step2">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Address Details</h3>
+                        <div class="form-group">
+                            <label class="form-label" for="state">State *</label>
+                            <input type="text" id="state" name="state" class="form-control" required>
+                        </div>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="city">City *</label>
+                                <input type="text" id="city" name="city" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="pincode">Pincode *</label>
+                                <input type="text" id="pincode" name="pincode" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Interest -->
+                    <div class="form-step" id="step3">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary);">How would you like to join us? *</h3>
+                        <div class="interest-cards">
+                            <label class="interest-card">
+                                <input type="radio" name="interest" value="Volunteer" required>
+                                <div class="interest-card-content">
+                                    <i class="fa-solid fa-handshake-angle"></i>
+                                    <h4>Volunteer</h4>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Dedicate time to on-ground activities</p>
+                                </div>
+                            </label>
+                            <label class="interest-card">
+                                <input type="radio" name="interest" value="Internship">
+                                <div class="interest-card-content">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                    <h4>Internship</h4>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Learn and work with our departments</p>
+                                </div>
+                            </label>
+                            <label class="interest-card">
+                                <input type="radio" name="interest" value="Donation">
+                                <div class="interest-card-content">
+                                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                                    <h4>Donation</h4>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Support our causes financially</p>
+                                </div>
+                            </label>
+                            <label class="interest-card">
+                                <input type="radio" name="interest" value="Partnership">
+                                <div class="interest-card-content">
+                                    <i class="fa-solid fa-handshake"></i>
+                                    <h4>Partnership</h4>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Collaborate as an organization</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Additional Details -->
+                    <div class="form-step" id="step4">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Additional Details</h3>
+                        <div class="form-group">
+                            <label class="form-label" for="skills">Skills & Expertise</label>
+                            <input type="text" id="skills" name="skills" class="form-control" placeholder="e.g., Marketing, Teaching, Coding">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="experience">Past Experience (if any)</label>
+                            <input type="text" id="experience" name="experience" class="form-control" placeholder="Any previous NGO experience?">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="message">Message</label>
+                            <textarea id="message" name="message" class="form-control" placeholder="Anything else you'd like to tell us?" style="min-height: 100px; resize: vertical;"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Review -->
+                    <div class="form-step" id="step5">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Review & Submit</h3>
+                        <div class="review-data">
+                            <p><strong>Name:</strong> <span id="rev-name"></span></p>
+                            <p><strong>Email:</strong> <span id="rev-email"></span></p>
+                            <p><strong>Phone:</strong> <span id="rev-phone"></span></p>
+                            <p><strong>City/State:</strong> <span id="rev-location"></span></p>
+                            <p><strong>Interest:</strong> <span id="rev-interest" style="font-weight: bold; color: var(--secondary);"></span></p>
+                        </div>
+                        <div style="background: rgba(39, 174, 96, 0.1); padding: 1rem; border-radius: 10px; border-left: 4px solid var(--accent); margin-bottom: 1rem;">
+                            <p style="margin: 0; font-size: 0.9rem;">By clicking submit, you agree to our terms and conditions and confirm that the information provided is accurate.</p>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="wizard-buttons">
+                        <button type="button" class="btn btn-outline" id="prevBtn" style="display: none;">Previous</button>
+                        <button type="button" class="btn btn-primary" id="nextBtn" style="margin-left: auto;">Next Step</button>
+                        <button type="submit" class="btn btn-secondary" id="submitBtn" style="display: none; margin-left: auto;">Submit Application</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="../index.html" class="logo" style="margin-bottom: 1.5rem; display: inline-block;">
+                        InAmigos<span>.</span>
+                    </a>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Uniting minds for change. A registered Section 8 NGO empowering communities across India.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="about.html">About Us</a>
+                        <a href="projects.html">Our Projects</a>
+                        <a href="impact.html">Impact Dashboard</a>
+                        <a href="gallery.html">Gallery</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Get Involved</h3>
+                    <div class="footer-links">
+                        <a href="volunteer.html">Volunteer</a>
+                        <a href="internship.html">Internship</a>
+                        <a href="join.html">Donate</a>
+                        <a href="join.html">Partner With Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <div class="footer-links" style="color: var(--text-muted);">
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-location-dot" style="color: var(--primary); width: 20px;"></i> Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, CG 495555</p>
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-envelope" style="color: var(--primary); width: 20px;"></i> inamigosfoundation@gmail.com</p>
+                        <p><i class="fa-solid fa-phone" style="color: var(--primary); width: 20px;"></i> +91 626 730 9902</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> InAmigos Foundation. All Rights Reserved. | 80G & 12A Certified</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../assets/js/animations.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/form-wizard.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | InAmigos Foundation</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        @media (max-width: 992px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        .contact-info-card {
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+        .contact-info-card i {
+            font-size: 2rem;
+            color: var(--secondary);
+            background: rgba(243, 156, 18, 0.1);
+            padding: 1rem;
+            border-radius: 50%;
+        }
+        
+        .form-group { margin-bottom: 1.5rem; }
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--text-main);
+            font-family: var(--font-main);
+        }
+        [data-theme="dark"] .form-control { background: rgba(0,0,0,0.2); }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1);
+        }
+
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--surface);
+        }
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        .faq-question:hover { background: rgba(15, 76, 129, 0.05); }
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-muted);
+        }
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2 style="font-family: var(--font-heading); color: var(--primary);">InAmigos Foundation</h2>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky">
+        <div class="container nav-container glass">
+            <a href="../index.html" class="logo">
+                InAmigos<span>.</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="projects.html">Projects</a>
+                <a href="impact.html">Impact</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                <a href="join.html" class="btn btn-secondary" style="padding: 0.5rem 1.5rem;">Join Now</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header" style="background: linear-gradient(135deg, rgba(15, 76, 129, 0.9), rgba(44, 62, 80, 0.9)), url('https://inamigosfoundation.org.in/public/storage/settings/1738236437.jpg') center/cover;">
+        <div class="container">
+            <h1 class="fade-in-up">Contact Us</h1>
+            <p class="fade-in-up stagger-1">Have questions or want to collaborate? We'd love to hear from you.</p>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container contact-grid">
+            
+            <!-- Info & Map -->
+            <div data-aos="fade-right">
+                <div class="glass-card contact-info-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem;">Head Office</h3>
+                        <p style="color: var(--text-muted);">Ward No. 5, Gram Post, Sipat Ujwal Nagar,<br>Bilaspur, Chhattisgarh 495555</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card contact-info-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem;">Email Us</h3>
+                        <p style="color: var(--text-muted);"><a href="mailto:inamigosfoundation@gmail.com" style="color: inherit;">inamigosfoundation@gmail.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="glass-card contact-info-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem;">Call Us</h3>
+                        <p style="color: var(--text-muted);">+91 626 730 9902</p>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="padding: 1rem; margin-top: 2rem;">
+                    <!-- Embedded Google Map -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d118949.11718870199!2d82.07221237190011!3d22.09117135878438!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a280b6b66850bbd%3A0xc07c975a5eefbdfb!2sBilaspur%2C%20Chhattisgarh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="300" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div data-aos="fade-left">
+                <div class="glass" style="padding: 3rem;">
+                    <h2 style="margin-bottom: 1rem; color: var(--primary);">Send us a Message</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Fill out the form below and our team will get back to you within 24-48 hours.</p>
+                    
+                    <form action="thank-you.html" method="GET">
+                        <div class="form-group">
+                            <input type="text" name="name" class="form-control" placeholder="Your Full Name *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" class="form-control" placeholder="Your Email Address *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" name="phone" class="form-control" placeholder="Phone Number">
+                        </div>
+                        <div class="form-group">
+                            <select name="subject" class="form-control" required>
+                                <option value="" disabled selected>Select Subject *</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="donation">Donation Queries</option>
+                                <option value="partnership">Corporate Partnership (CSR)</option>
+                                <option value="volunteer">Volunteer/Internship</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" class="form-control" placeholder="Your Message *" required style="min-height: 150px; resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background: var(--surface);">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-subtitle">Common Queries</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto;" data-aos="fade-up">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is InAmigos Foundation a registered NGO?</span>
+                        <i class="fa-solid fa-chevron-down transition"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, InAmigos Foundation is a registered Section 8 organization. We are also CSR-1 registered, NITI Aayog registered, and hold 80G and 12A certifications.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Are donations tax-deductible?</span>
+                        <i class="fa-solid fa-chevron-down transition"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, since we are 80G certified, all donations made to InAmigos Foundation are eligible for tax exemption under Section 80G of the Income Tax Act.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do volunteers and interns receive certificates?</span>
+                        <i class="fa-solid fa-chevron-down transition"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! All volunteers and interns who successfully complete their tenure receive an official, verifiable certificate, and exceptional candidates may receive a Letter of Recommendation.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How can my company partner for CSR activities?</span>
+                        <i class="fa-solid fa-chevron-down transition"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can fill out the contact form on this page and select "Corporate Partnership (CSR)" as the subject, or directly email our support team. We will arrange a meeting to discuss potential alignments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="../index.html" class="logo" style="margin-bottom: 1.5rem; display: inline-block;">
+                        InAmigos<span>.</span>
+                    </a>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Uniting minds for change. A registered Section 8 NGO empowering communities across India.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="about.html">About Us</a>
+                        <a href="projects.html">Our Projects</a>
+                        <a href="impact.html">Impact Dashboard</a>
+                        <a href="gallery.html">Gallery</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Get Involved</h3>
+                    <div class="footer-links">
+                        <a href="volunteer.html">Volunteer</a>
+                        <a href="internship.html">Internship</a>
+                        <a href="join.html">Donate</a>
+                        <a href="join.html">Partner With Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <div class="footer-links" style="color: var(--text-muted);">
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-location-dot" style="color: var(--primary); width: 20px;"></i> Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, CG 495555</p>
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-envelope" style="color: var(--primary); width: 20px;"></i> inamigosfoundation@gmail.com</p>
+                        <p><i class="fa-solid fa-phone" style="color: var(--primary); width: 20px;"></i> +91 626 730 9902</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> InAmigos Foundation. All Rights Reserved. | 80G & 12A Certified</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../assets/js/animations.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // FAQ Toggle
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all
+                faqItems.forEach(i => i.classList.remove('active'));
+                
+                // Open clicked if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

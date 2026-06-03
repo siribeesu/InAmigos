@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Impact | InAmigos Foundation</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .stat-card {
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+        .stat-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .stat-card p {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .chart-container {
+            padding: 2rem;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .charts-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        @media screen and (max-width: 992px) {
+            .charts-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2 style="font-family: var(--font-heading); color: var(--primary);">InAmigos Foundation</h2>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky">
+        <div class="container nav-container glass">
+            <a href="../index.html" class="logo">
+                InAmigos<span>.</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="projects.html">Projects</a>
+                <a href="impact.html" class="active">Impact</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                <a href="join.html" class="btn btn-secondary" style="padding: 0.5rem 1.5rem;">Join Now</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1 class="fade-in-up">Impact Dashboard</h1>
+            <p class="fade-in-up stagger-1">Transparent numbers reflecting real change across our various initiatives.</p>
+        </div>
+    </div>
+
+    <!-- Impact Stats -->
+    <section class="section">
+        <div class="container">
+            <div class="dashboard-grid">
+                <div class="glass-card stat-card" data-aos="zoom-in" data-aos-delay="0" style="border-color: var(--primary);">
+                    <i class="fa-solid fa-users"></i>
+                    <h3><span class="counter" data-target="50000">0</span>+</h3>
+                    <p>Lives Impacted</p>
+                </div>
+                <div class="glass-card stat-card" data-aos="zoom-in" data-aos-delay="100" style="border-color: var(--accent);">
+                    <i class="fa-solid fa-tree"></i>
+                    <h3><span class="counter" data-target="20000">0</span>+</h3>
+                    <p>Trees Planted</p>
+                </div>
+                <div class="glass-card stat-card" data-aos="zoom-in" data-aos-delay="200" style="border-color: var(--secondary);">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3><span class="counter" data-target="30000">0</span>+</h3>
+                    <p>Youth Trained</p>
+                </div>
+                <div class="glass-card stat-card" data-aos="zoom-in" data-aos-delay="300" style="border-color: #E84393;">
+                    <i class="fa-solid fa-person-dress"></i>
+                    <h3><span class="counter" data-target="15000">0</span>+</h3>
+                    <p>Women Empowered</p>
+                </div>
+                <div class="glass-card stat-card" data-aos="zoom-in" data-aos-delay="400" style="border-color: #00CEC9;">
+                    <i class="fa-solid fa-paw"></i>
+                    <h3><span class="counter" data-target="8000">0</span>+</h3>
+                    <p>Animals Rescued</p>
+                </div>
+                <div class="glass-card stat-card" data-aos="zoom-in" data-aos-delay="500" style="border-color: #6C5CE7;">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <h3><span class="counter" data-target="200">0</span>+</h3>
+                    <p>Community Drives</p>
+                </div>
+            </div>
+            
+            <div class="charts-wrapper" style="margin-top: 5rem;">
+                <div class="glass-card chart-container" data-aos="fade-right">
+                    <div style="width: 100%; height: 100%;">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+                <div class="glass-card chart-container" data-aos="fade-left">
+                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <canvas id="distributionChart" style="max-height: 350px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="../index.html" class="logo" style="margin-bottom: 1.5rem; display: inline-block;">
+                        InAmigos<span>.</span>
+                    </a>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Uniting minds for change. A registered Section 8 NGO empowering communities across India.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="about.html">About Us</a>
+                        <a href="projects.html">Our Projects</a>
+                        <a href="impact.html">Impact Dashboard</a>
+                        <a href="gallery.html">Gallery</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Get Involved</h3>
+                    <div class="footer-links">
+                        <a href="volunteer.html">Volunteer</a>
+                        <a href="internship.html">Internship</a>
+                        <a href="join.html">Donate</a>
+                        <a href="join.html">Partner With Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <div class="footer-links" style="color: var(--text-muted);">
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-location-dot" style="color: var(--primary); width: 20px;"></i> Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, CG 495555</p>
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-envelope" style="color: var(--primary); width: 20px;"></i> inamigosfoundation@gmail.com</p>
+                        <p><i class="fa-solid fa-phone" style="color: var(--primary); width: 20px;"></i> +91 626 730 9902</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> InAmigos Foundation. All Rights Reserved. | 80G & 12A Certified</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../assets/js/animations.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Chart.js Configuration
+        document.addEventListener('DOMContentLoaded', () => {
+            const getCssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+            const primaryColor = '#0F4C81';
+            const secondaryColor = '#F39C12';
+            const accentColor = '#27AE60';
+            const textColor = getCssVar('--text-main') || '#2C3E50';
+
+            // Growth Chart (Line)
+            const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+            new Chart(ctxGrowth, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'Lives Impacted (Thousands)',
+                        data: [2, 10, 25, 40, 50],
+                        borderColor: primaryColor,
+                        backgroundColor: 'rgba(15, 76, 129, 0.2)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Yearly Impact Growth',
+                            color: textColor,
+                            font: { size: 18, family: 'Outfit' }
+                        },
+                        legend: { labels: { color: textColor } }
+                    },
+                    scales: {
+                        x: { ticks: { color: textColor }, grid: { color: 'rgba(0,0,0,0.05)' } },
+                        y: { ticks: { color: textColor }, grid: { color: 'rgba(0,0,0,0.05)' } }
+                    }
+                }
+            });
+
+            // Distribution Chart (Doughnut)
+            const ctxDist = document.getElementById('distributionChart').getContext('2d');
+            new Chart(ctxDist, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Education', 'Environment', 'Animal Welfare', 'Community Support'],
+                    datasets: [{
+                        data: [35, 25, 20, 20],
+                        backgroundColor: [
+                            primaryColor,
+                            accentColor,
+                            '#E84393',
+                            secondaryColor
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Resource Distribution',
+                            color: textColor,
+                            font: { size: 18, family: 'Outfit' }
+                        },
+                        legend: { 
+                            position: 'bottom',
+                            labels: { color: textColor, padding: 20 }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        });
+    </script>
+</body>
+</html>

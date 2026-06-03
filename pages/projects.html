@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects | InAmigos Foundation</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .project-section {
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .project-section:nth-child(even) {
+            background-color: var(--surface);
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .project-section:nth-child(even) .project-grid {
+            direction: rtl;
+        }
+        .project-section:nth-child(even) .project-grid > * {
+            direction: ltr;
+        }
+        .project-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-item h4 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .project-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .project-gallery img {
+            border-radius: 10px;
+            height: 150px;
+            width: 100%;
+            object-fit: cover;
+            box-shadow: var(--shadow-sm);
+        }
+        @media screen and (max-width: 992px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .project-section:nth-child(even) .project-grid {
+                direction: ltr;
+            }
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2 style="font-family: var(--font-heading); color: var(--primary);">InAmigos Foundation</h2>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky">
+        <div class="container nav-container glass">
+            <a href="../index.html" class="logo">
+                InAmigos<span>.</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="impact.html">Impact</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                <a href="join.html" class="btn btn-secondary" style="padding: 0.5rem 1.5rem;">Join Now</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1 class="fade-in-up">Our Projects</h1>
+            <p class="fade-in-up stagger-1">Discover the initiatives driving our mission for a better, sustainable tomorrow.</p>
+        </div>
+    </div>
+
+    <!-- Project SEVA -->
+    <section class="project-section" id="seva">
+        <div class="container project-grid">
+            <div data-aos="fade-right">
+                <span class="section-subtitle" style="color: var(--primary);">Community Support</span>
+                <h2 class="section-title">Project SEVA</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Project SEVA is our flagship community support initiative dedicated to providing essential resources like food, clothing, and hygiene kits to the underprivileged segments of society, especially during times of crisis and harsh winters.</p>
+                
+                <h4 style="margin-bottom: 0.5rem;">Key Objectives</h4>
+                <ul style="color: var(--text-muted); margin-bottom: 1.5rem; padding-left: 1rem; list-style-type: disc;">
+                    <li>Conduct regular food and ration distribution drives.</li>
+                    <li>Organize winter blanket and cloth donation camps.</li>
+                    <li>Provide rapid relief during natural disasters or emergencies.</li>
+                </ul>
+
+                <div class="project-stats">
+                    <div class="stat-item">
+                        <h4>15,000+</h4>
+                        <p>Lives Impacted</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>50+</h4>
+                        <p>Distribution Drives</p>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="fade-left">
+                <img src="https://inamigosfoundation.org.in/public/storage/slideshow/1738236132.jpg" alt="Project SEVA Banner" style="border-radius: 20px; width: 100%; box-shadow: var(--shadow-lg);">
+                <div class="project-gallery">
+                    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051485.jpg" alt="Gallery">
+                    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051466.jpg" alt="Gallery">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project BACHPANSHALA -->
+    <section class="project-section" id="bachpanshala">
+        <div class="container project-grid">
+            <div data-aos="fade-left">
+                <span class="section-subtitle" style="color: var(--secondary);">Education</span>
+                <h2 class="section-title">Project BACHPANSHALA</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Education is the fundamental right of every child. BACHPANSHALA aims to bridge the educational divide by bringing basic literacy, numeracy, and life skills to children in slums and marginalized communities.</p>
+                
+                <h4 style="margin-bottom: 0.5rem;">Key Objectives</h4>
+                <ul style="color: var(--text-muted); margin-bottom: 1.5rem; padding-left: 1rem; list-style-type: disc;">
+                    <li>Set up informal learning centers in urban slums.</li>
+                    <li>Distribute free stationery, books, and educational kits.</li>
+                    <li>Provide mentorship and career guidance to youth.</li>
+                </ul>
+
+                <div class="project-stats">
+                    <div class="stat-item">
+                        <h4>5,000+</h4>
+                        <p>Children Enrolled</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>20+</h4>
+                        <p>Learning Centers</p>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="fade-right">
+                <img src="https://inamigosfoundation.org.in/public/storage/slideshow/1738235951.jpg" alt="Project BACHPANSHALA Banner" style="border-radius: 20px; width: 100%; box-shadow: var(--shadow-lg);">
+                <div class="project-gallery">
+                    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051449.jpg" alt="Gallery">
+                    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051438.jpg" alt="Gallery">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project JEEV -->
+    <section class="project-section" id="jeev">
+        <div class="container project-grid">
+            <div data-aos="fade-right">
+                <span class="section-subtitle" style="color: var(--accent);">Animal Welfare</span>
+                <h2 class="section-title">Project JEEV</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">We believe every life matters. Project JEEV focuses on the rescue, rehabilitation, and feeding of stray and injured animals, ensuring they receive the care and compassion they deserve.</p>
+                
+                <h4 style="margin-bottom: 0.5rem;">Key Objectives</h4>
+                <ul style="color: var(--text-muted); margin-bottom: 1.5rem; padding-left: 1rem; list-style-type: disc;">
+                    <li>Conduct daily stray feeding drives across cities.</li>
+                    <li>Provide urgent medical care and vaccinations to injured strays.</li>
+                    <li>Promote animal adoption and cruelty awareness.</li>
+                </ul>
+
+                <div class="project-stats">
+                    <div class="stat-item">
+                        <h4>8,000+</h4>
+                        <p>Animals Fed</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>500+</h4>
+                        <p>Rescues & Treatments</p>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="fade-left">
+                <img src="https://inamigosfoundation.org.in/public/storage/slideshow/1738235697.jpg" alt="Project JEEV Banner" style="border-radius: 20px; width: 100%; box-shadow: var(--shadow-lg);">
+                <div class="project-gallery">
+                    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051485.jpg" alt="Gallery">
+                    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051466.jpg" alt="Gallery">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project PRAKRITI -->
+    <section class="project-section" id="prakriti">
+        <div class="container project-grid">
+            <div data-aos="fade-left">
+                <span class="section-subtitle" style="color: var(--accent);">Environment</span>
+                <h2 class="section-title">Project PRAKRITI</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Dedicated to environmental conservation, Project PRAKRITI tackles climate change at the grassroots level through extensive afforestation and waste management campaigns.</p>
+                
+                <h4 style="margin-bottom: 0.5rem;">Key Objectives</h4>
+                <ul style="color: var(--text-muted); margin-bottom: 1.5rem; padding-left: 1rem; list-style-type: disc;">
+                    <li>Organize large-scale tree plantation and maintenance drives.</li>
+                    <li>Conduct cleanliness drives in public spaces and water bodies.</li>
+                    <li>Raise awareness about sustainable living and plastic reduction.</li>
+                </ul>
+
+                <div class="project-stats">
+                    <div class="stat-item">
+                        <h4>20,000+</h4>
+                        <p>Trees Planted</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>30+</h4>
+                        <p>Cleanliness Drives</p>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="fade-right">
+                <img src="https://inamigosfoundation.org.in/public/storage/slideshow/1738236201.jpg" alt="Project PRAKRITI Banner" style="border-radius: 20px; width: 100%; box-shadow: var(--shadow-lg);">
+                <div class="project-gallery">
+                    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051449.jpg" alt="Gallery">
+                    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051438.jpg" alt="Gallery">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project UDAAN -->
+    <section class="project-section" id="udaan">
+        <div class="container project-grid">
+            <div data-aos="fade-right">
+                <span class="section-subtitle" style="color: var(--secondary);">Women Empowerment</span>
+                <h2 class="section-title">Project UDAAN</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Project UDAAN is focused on women empowerment through skill development, financial independence, and promoting equal opportunities for women in both rural and urban areas.</p>
+                
+                <h4 style="margin-bottom: 0.5rem;">Key Objectives</h4>
+                <ul style="color: var(--text-muted); margin-bottom: 1.5rem; padding-left: 1rem; list-style-type: disc;">
+                    <li>Conduct vocational training and skill workshops.</li>
+                    <li>Spread awareness about women's rights and hygiene.</li>
+                    <li>Assist in setting up micro-enterprises and self-help groups.</li>
+                </ul>
+            </div>
+            <div data-aos="fade-left">
+                <img src="https://inamigosfoundation.org.in/public/storage/slideshow/1738235638.jpg" alt="Project UDAAN Banner" style="border-radius: 20px; width: 100%; box-shadow: var(--shadow-lg);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Project VIKAS -->
+    <section class="project-section" id="vikas">
+        <div class="container project-grid">
+            <div data-aos="fade-left">
+                <span class="section-subtitle" style="color: var(--primary);">Skill Development</span>
+                <h2 class="section-title">Project VIKAS</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Project VIKAS aims at enhancing employability through comprehensive skill development programs, bridging the gap between education and industry requirements for the youth.</p>
+                
+                <h4 style="margin-bottom: 0.5rem;">Key Objectives</h4>
+                <ul style="color: var(--text-muted); margin-bottom: 1.5rem; padding-left: 1rem; list-style-type: disc;">
+                    <li>Provide technical and soft skills training to young adults.</li>
+                    <li>Partner with industries for practical exposure.</li>
+                    <li>Facilitate job placements and career mentoring.</li>
+                </ul>
+            </div>
+            <div data-aos="fade-right">
+                <img src="https://inamigosfoundation.org.in/public/storage/slideshow/1738235951.jpg" alt="Project VIKAS Banner" style="border-radius: 20px; width: 100%; box-shadow: var(--shadow-lg);">
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA -->
+    <section class="section" style="text-align: center;">
+        <div class="container">
+            <h2 class="section-title">Be A Part Of Our Projects</h2>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem;">Whether you want to teach, plant trees, or help animals, we have a project that needs your dedication.</p>
+            <a href="volunteer.html" class="btn btn-primary">Volunteer With Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="../index.html" class="logo" style="margin-bottom: 1.5rem; display: inline-block;">
+                        InAmigos<span>.</span>
+                    </a>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Uniting minds for change. A registered Section 8 NGO empowering communities across India.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="about.html">About Us</a>
+                        <a href="projects.html">Our Projects</a>
+                        <a href="impact.html">Impact Dashboard</a>
+                        <a href="gallery.html">Gallery</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Get Involved</h3>
+                    <div class="footer-links">
+                        <a href="volunteer.html">Volunteer</a>
+                        <a href="internship.html">Internship</a>
+                        <a href="join.html">Donate</a>
+                        <a href="join.html">Partner With Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <div class="footer-links" style="color: var(--text-muted);">
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-location-dot" style="color: var(--primary); width: 20px;"></i> Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, CG 495555</p>
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-envelope" style="color: var(--primary); width: 20px;"></i> inamigosfoundation@gmail.com</p>
+                        <p><i class="fa-solid fa-phone" style="color: var(--primary); width: 20px;"></i> +91 626 730 9902</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> InAmigos Foundation. All Rights Reserved. | 80G & 12A Certified</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../assets/js/animations.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | InAmigos Foundation</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .thank-you-container {
+            min-height: calc(100vh - 80px); /* minus header */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .success-checkmark {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: rgba(39, 174, 96, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .success-checkmark i {
+            font-size: 4rem;
+            color: var(--accent);
+            animation: scaleIn 0.5s ease-out backwards;
+            animation-delay: 0.2s;
+        }
+        
+        .success-checkmark::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            animation: ripple 1.5s infinite;
+        }
+        
+        @keyframes scaleIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background: #ffd300;
+            top: -20px;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2 style="font-family: var(--font-heading); color: var(--primary);">InAmigos Foundation</h2>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky">
+        <div class="container nav-container glass">
+            <a href="../index.html" class="logo">
+                InAmigos<span>.</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="projects.html">Projects</a>
+                <a href="impact.html">Impact</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                <a href="join.html" class="btn btn-secondary" style="padding: 0.5rem 1.5rem;">Join Now</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Thank You Content -->
+    <div class="thank-you-container" id="confetti-container">
+        <div class="glass" style="max-width: 600px; padding: 4rem 3rem; z-index: 2;" data-aos="zoom-in">
+            <div class="success-checkmark">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            
+            <h1 style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;">Thank You!</h1>
+            <h2 style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 1.5rem; font-weight: 500;">For Joining InAmigos Foundation</h2>
+            
+            <p style="color: var(--text-muted); margin-bottom: 2.5rem; font-size: 1.1rem;">
+                Your submission has been received successfully. Our team will review your application and get back to you shortly. Welcome to the community of changemakers!
+            </p>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="../index.html" class="btn btn-primary"><i class="fa-solid fa-house" style="margin-right: 0.5rem;"></i> Back To Home</a>
+                <a href="projects.html" class="btn btn-outline">Explore Projects <i class="fa-solid fa-arrow-right" style="margin-left: 0.5rem;"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../assets/js/animations.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Simple Confetti Animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const colors = ['#f39c12', '#27ae60', '#0f4c81', '#e74c3c', '#9b59b6'];
+            const container = document.getElementById('confetti-container');
+            
+            for (let i = 0; i < 50; i++) {
+                createConfetti();
+            }
+            
+            function createConfetti() {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti-piece');
+                
+                // Randomize
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                const animDuration = Math.random() * 3 + 2;
+                const animDelay = Math.random() * 2;
+                
+                confetti.style.animation = `fall ${animDuration}s linear ${animDelay}s forwards`;
+                
+                container.appendChild(confetti);
+            }
+        });
+    </script>
+</body>
+</html>

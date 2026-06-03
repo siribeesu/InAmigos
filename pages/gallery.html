@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | InAmigos Foundation</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .filter-btns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+        }
+        [data-theme="dark"] .filter-btn {
+            border-color: var(--text-main);
+            color: var(--text-main);
+        }
+        [data-theme="dark"] .filter-btn:hover, [data-theme="dark"] .filter-btn.active {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+        
+        .masonry-gallery {
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+        @media (max-width: 992px) {
+            .masonry-gallery { column-count: 2; }
+        }
+        @media (max-width: 576px) {
+            .masonry-gallery { column-count: 1; }
+        }
+        
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            border-radius: 15px;
+            transition: transform 0.5s ease;
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 76, 129, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            color: white;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 90%;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            border-radius: 10px;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 30px; right: 40px;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .lightbox-close:hover { color: var(--secondary); }
+        .hide { display: none !important; }
+    </style>
+</head>
+<body class="page-transition">
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2 style="font-family: var(--font-heading); color: var(--primary);">InAmigos Foundation</h2>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky">
+        <div class="container nav-container glass">
+            <a href="../index.html" class="logo">
+                InAmigos<span>.</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="projects.html">Projects</a>
+                <a href="impact.html">Impact</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                <a href="join.html" class="btn btn-secondary" style="padding: 0.5rem 1.5rem;">Join Now</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1 class="fade-in-up">Impact Gallery</h1>
+            <p class="fade-in-up stagger-1">A visual journey of smiles, hard work, and transformation.</p>
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="section">
+        <div class="container">
+            <div class="filter-btns" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="education">Education</button>
+                <button class="filter-btn" data-filter="environment">Environment</button>
+                <button class="filter-btn" data-filter="animal">Animal Welfare</button>
+                <button class="filter-btn" data-filter="women">Women Empowerment</button>
+                <button class="filter-btn" data-filter="community">Community Service</button>
+                <button class="filter-btn" data-filter="volunteer">Volunteer Activities</button>
+            </div>
+
+            <div class="masonry-gallery" id="galleryContainer">
+                <!-- Education -->
+                <div class="gallery-item education" data-aos="zoom-in">
+                    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051485.jpg" alt="Education Drive">
+                    <div class="gallery-overlay">
+                        <h3>Education Camp</h3>
+                        <p>Project BACHPANSHALA</p>
+                    </div>
+                </div>
+                <!-- Environment -->
+                <div class="gallery-item environment" data-aos="zoom-in">
+                    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051466.jpg" alt="Tree Plantation">
+                    <div class="gallery-overlay">
+                        <h3>Tree Plantation</h3>
+                        <p>Project PRAKRITI</p>
+                    </div>
+                </div>
+                <!-- Animal Welfare -->
+                <div class="gallery-item animal" data-aos="zoom-in">
+                    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051449.jpg" alt="Animal Rescue">
+                    <div class="gallery-overlay">
+                        <h3>Stray Feeding</h3>
+                        <p>Project JEEV</p>
+                    </div>
+                </div>
+                <!-- Volunteer -->
+                <div class="gallery-item volunteer" data-aos="zoom-in">
+                    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051438.jpg" alt="Volunteer Meet">
+                    <div class="gallery-overlay">
+                        <h3>Volunteer Training</h3>
+                        <p>Delhi Chapter</p>
+                    </div>
+                </div>
+                <!-- Community -->
+                <div class="gallery-item community" data-aos="zoom-in">
+                    <img src="https://inamigosfoundation.org.in/public/storage/slideshow/1738235951.jpg" alt="Relief Drive">
+                    <div class="gallery-overlay">
+                        <h3>Ration Distribution</h3>
+                        <p>Project SEVA</p>
+                    </div>
+                </div>
+                <!-- Women Empowerment -->
+                <div class="gallery-item women" data-aos="zoom-in">
+                    <img src="https://inamigosfoundation.org.in/public/storage/slideshow/1738235638.jpg" alt="Skill Training">
+                    <div class="gallery-overlay">
+                        <h3>Skill Workshop</h3>
+                        <p>Women Empowerment</p>
+                    </div>
+                </div>
+                <!-- Environment -->
+                <div class="gallery-item environment" data-aos="zoom-in">
+                    <img src="https://inamigosfoundation.org.in/public/storage/slideshow/1738235697.jpg" alt="Cleanliness Drive">
+                    <div class="gallery-overlay">
+                        <h3>Lake Cleanup</h3>
+                        <p>Project PRAKRITI</p>
+                    </div>
+                </div>
+                <!-- Education -->
+                <div class="gallery-item education" data-aos="zoom-in">
+                    <img src="https://inamigosfoundation.org.in/public/storage/slideshow/1738236132.jpg" alt="Stationery Distribution">
+                    <div class="gallery-overlay">
+                        <h3>Stationery Distribution</h3>
+                        <p>Project BACHPANSHALA</p>
+                    </div>
+                </div>
+                <!-- Animal -->
+                <div class="gallery-item animal" data-aos="zoom-in">
+                    <img src="https://inamigosfoundation.org.in/public/storage/slideshow/1738236201.jpg" alt="Dog Rescue">
+                    <div class="gallery-overlay">
+                        <h3>Medical Camp</h3>
+                        <p>Project JEEV</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img src="" alt="Fullscreen Image" class="lightbox-img" id="lightboxImg">
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="../index.html" class="logo" style="margin-bottom: 1.5rem; display: inline-block;">
+                        InAmigos<span>.</span>
+                    </a>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Uniting minds for change. A registered Section 8 NGO empowering communities across India.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="about.html">About Us</a>
+                        <a href="projects.html">Our Projects</a>
+                        <a href="impact.html">Impact Dashboard</a>
+                        <a href="gallery.html">Gallery</a>
+                        <a href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Get Involved</h3>
+                    <div class="footer-links">
+                        <a href="volunteer.html">Volunteer</a>
+                        <a href="internship.html">Internship</a>
+                        <a href="join.html">Donate</a>
+                        <a href="join.html">Partner With Us</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <div class="footer-links" style="color: var(--text-muted);">
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-location-dot" style="color: var(--primary); width: 20px;"></i> Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, CG 495555</p>
+                        <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-envelope" style="color: var(--primary); width: 20px;"></i> inamigosfoundation@gmail.com</p>
+                        <p><i class="fa-solid fa-phone" style="color: var(--primary); width: 20px;"></i> +91 626 730 9902</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> InAmigos Foundation. All Rights Reserved. | 80G & 12A Certified</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../assets/js/animations.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Gallery Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.classList.contains(filterValue)) {
+                        item.classList.remove('hide');
+                    } else {
+                        item.classList.add('hide');
+                    }
+                });
+            });
+        });
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img').src;
+                lightboxImg.src = img;
+                lightbox.classList.add('active');
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+        
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
